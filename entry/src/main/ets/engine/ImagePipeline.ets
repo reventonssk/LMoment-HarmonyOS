@@ -52,7 +52,7 @@ export class ImagePipeline {
     let file: fs.File | undefined = undefined;
     let source: image.ImageSource | undefined = undefined;
     try {
-      file = fs.openSync(uri, fs.OpenMode.READ_ONLY);
+      file = await fs.open(uri, fs.OpenMode.READ_ONLY);
       source = image.createImageSource(file.fd);
       const info = await source.getImageInfo();
       if (info.size.width < 1 || info.size.height < 1) {
@@ -70,7 +70,7 @@ export class ImagePipeline {
       }
       if (file !== undefined) {
         try {
-          fs.closeSync(file);
+          await fs.close(file);
         } catch (e) {
         }
       }

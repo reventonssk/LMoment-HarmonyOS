@@ -1478,12 +1478,12 @@ struct Index {
     try {
       const ext = shot.isDng ? 'dng' : 'jpg';
       const path = `${c.filesDir}/capture_${Date.now()}.${ext}`;
-      const file = fs.openSync(path,
+      const file: fs.File = await fs.open(path,
         fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
       try {
-        fs.writeSync(file.fd, shot.bytes.buffer);
+        await fs.write(file.fd, shot.bytes.buffer);
       } finally {
-        fs.closeSync(file);
+        await fs.close(file);
       }
       if (shot.isDng) {
         const d = await ImagePipeline.decodeRaw(path, SettingsStore.rawThr(),
