@@ -107,12 +107,12 @@ export class ColorBackup {
       if (uris === undefined || uris.length === 0) {
         return false;
       }
-      const file = fs.openSync(uris[0],
+      const file: fs.File = await fs.open(uris[0],
         fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
       try {
-        fs.writeSync(file.fd, text);
+        await fs.write(file.fd, text);
       } finally {
-        fs.closeSync(file);
+        await fs.close(file);
       }
       return true;
     } catch (e) {
